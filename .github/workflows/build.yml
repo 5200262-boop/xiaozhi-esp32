@@ -91,14 +91,15 @@ jobs:
           BUILD_OPTIONS_JSON: ${{ toJSON(matrix.ci_build_options) }}
         run: |
           source "$IDF_PATH/export.sh"
-          OPTIONS=()
+                  OPTIONS=()
           if [[ "$BUILD_OPTIONS_JSON" != "null" && -n "$BUILD_OPTIONS_JSON" ]]; then
             OPTIONS+=(--build-options-json "$BUILD_OPTIONS_JSON")
           fi
-                    if [[ "$BOARD" == "bread-compact-wifi-lcd" ]]; then
-            OPTIONS+=(--build-options-json '{"wake_word": "wn9_alexa"}')
+          if [[ "$BOARD" == "bread-compact-wifi-lcd" ]]; then
+            OPTIONS+=(--wake-word wn9_alexa)
           fi
           python scripts/build.py "$BOARD" --name "$VARIANT" "${OPTIONS[@]}"
+
 
 
       - name: Upload artifacts
